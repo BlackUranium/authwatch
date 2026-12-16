@@ -7,6 +7,7 @@ from .parser import ParsedEvent
 
 FAILED_EVENTS = frozenset({"failed_password", "invalid_user"})
 
+
 @dataclass(frozen=True)
 class AlertHit:
     rule: str
@@ -22,9 +23,9 @@ class AlertHit:
 
 
 def detect_brute_force(
-        events: Iterable[ParsedEvent], *, threshold: int = 5, window_seconds: int = 300
+    events: Iterable[ParsedEvent], *, threshold: int = 5, window_seconds: int = 300
 ) -> list[AlertHit]:
-    """Cari >= threshold event gagal dari satu ip dalam jendela waktu tertentu. """
+    """Cari >= threshold event gagal dari satu ip dalam jendela waktu tertentu."""
     by_ip = defaultdict(list)
     for event in events:
         if event.event_type in FAILED_EVENTS:
@@ -54,7 +55,7 @@ def detect_brute_force(
                     username=usernames.most_common(1)[0][0] if usernames else None,
                     first_seen=chunk[0].event_time,
                     last_seen=chunk[-1].event_time,
-                    event_count = count,
+                    event_count=count,
                     severity="high",
                     title="SSH brute force",
                     description=f"{count} gagal login dari {source_ip} dalam {window_seconds} detik",
