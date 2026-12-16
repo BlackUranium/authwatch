@@ -23,6 +23,9 @@ dev = [
    "ruff>=0.6",
 ]
 
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Form"]
+
 [tool.setuptools]
 packages = ["app"]
 
