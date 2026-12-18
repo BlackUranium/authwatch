@@ -27,11 +27,11 @@ def make_client():
 def test_ingest_creates_alert():
     client, app = make_client()
     payload =(
-            "Jan  5 12:34:56 web01 sshd[1001]: Failed password for root from 203.0.113.7 port 50001 ssh2",
-            "Jan  5 12:35:26 web01 sshd[1002]: Failed password for root from 203.0.113.7 port 50002 ssh2",
-            "Jan  5 12:35:56 web01 sshd[1003]: Failed password for root from 203.0.113.7 port 50003 ssh2",
-            "Jan  5 12:36:26 web01 sshd[1004]: Failed password for root from 203.0.113.7 port 50004 ssh2",
-            "Jan  5 12:36:56 web01 sshd[1005]: Failed password for root from 203.0.113.7 port 50005 ssh2",
+            "Jan  5 12:34:56 web01 sshd[1001]: Failed password for root from 203.0.113.7 port 50001 ssh2\n"
+            "Jan  5 12:35:26 web01 sshd[1002]: Failed password for root from 203.0.113.7 port 50002 ssh2\n"
+            "Jan  5 12:35:56 web01 sshd[1003]: Failed password for root from 203.0.113.7 port 50003 ssh2\n"
+            "Jan  5 12:36:26 web01 sshd[1004]: Failed password for root from 203.0.113.7 port 50004 ssh2\n"
+            "Jan  5 12:36:56 web01 sshd[1005]: Failed password for root from 203.0.113.7 port 50005 ssh2"
     )
     res = client.post("/ingest", data={"payload": payload})
     assert res.status_code == 200
